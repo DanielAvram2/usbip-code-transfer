@@ -1,0 +1,12 @@
+# Build the broker image
+docker build -t usb-metadata-broker:latest .
+
+# Deploy to Kubernetes
+kubectl apply -f akri-usb-broker-config.yaml
+
+# Check if broker is running
+kubectl get pods -l akri.sh/instance=usb-metadata-broker
+
+# Test from a client pod
+kubectl apply -f example-app.yaml
+kubectl logs usb-client

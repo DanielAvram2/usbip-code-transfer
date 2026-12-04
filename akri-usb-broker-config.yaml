@@ -1,0 +1,28 @@
+apiVersion: akri.sh/v0
+kind: Configuration
+metadata:
+  name: usb-metadata-broker
+spec:
+  discoveryHandler:
+    name: usb
+  brokerPodSpec:
+    containers:
+    - name: usb-metadata-broker
+      image: usb-metadata-broker:latest
+      imagePullPolicy: IfNotPresent
+      securityContext:
+        privileged: true  # Required for USB access
+      resources:
+        requests:
+          memory: "64Mi"
+          cpu: "50m"
+        limits:
+          memory: "128Mi"
+          cpu: "200m"
+  instanceServiceSpec:
+    type: ClusterIP
+    ports:
+    - port: 8080
+      targetPort: 8080
+      protocol: TCP
+  capacity: 10
