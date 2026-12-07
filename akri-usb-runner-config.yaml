@@ -1,0 +1,12 @@
+apiVersion: akri.sh/v0
+kind: Configuration
+metadata:
+  name: usb-arc-runner
+spec:
+  discoveryHandler:
+    name: udev
+    discoveryDetails: |
+      udevRules:
+        - 'SUBSYSTEM=="usb", ATTR{idVendor}=="0951", ATTR{idProduct}=="1666"'
+      permissions: rwm
+  capacity: 1

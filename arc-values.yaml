@@ -1,0 +1,20 @@
+minRunners: 1
+
+controllerServiceAccount:
+  name: gha-runner-scale-set-controller
+  namespace: arc-systems
+
+githubConfigSecret: github-pat-secret
+githubConfigUrl: https://github.com/LEGO-CPL
+
+template:
+  spec:
+    containers:
+      - name: runner
+        image: ghcr.io/actions/actions-runner:latest
+        command: ["/home/runner/run.sh"]
+        resources:
+          requests:
+            akri.sh/usb-arc-runner: "1"
+          limits:
+            akri.sh/usb-arc-runner: "1"
