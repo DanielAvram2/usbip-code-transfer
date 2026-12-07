@@ -10,3 +10,35 @@ kubectl get pods -l akri.sh/instance=usb-metadata-broker
 # Test from a client pod
 kubectl apply -f example-app.yaml
 kubectl logs usb-client
+
+
+# for arc
+
+The udev discovery handler must be installed. Apply the discovery-only
+configuration before installing the runner scale set:
+```bash
+kubectl apply -f akri-usb-runner-config.yaml
+kubectl get instances.akri.sh -A
+```
+
+Disable any other Akri configurations or workloads using the same USB device
+before relying on exclusive access; separate configurations track allocations
+independently. The runner user also needs OS permissions to access the device.
+
+add the github pat as a secret:
+```bash
+read -rs -p "GitHub PAT: " token; echo
+printf '%s' "$token" | kubectl create secret generic github-pat-secret \
+  -n arc-systems --from-file=github_token=/dev/stdin
+unset token
+```
+
+install arc in namespace arc-systems
+```bash
+helm upgrade --install demo \
+  oci://ghcr.io/actions/actions-runner-controller-charts/gha-runner-scale-set \
+  --version 0.10.1 \
+  --namespace arc-systems \
+  --create-namespace \
+  -f arc-values.yaml
+```
